@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eric Motil</title>
+<meta name="description" content="Eric Motil is a senior product designer focused on design systems and AI-assisted workflows.">
+<meta property="og:title" content="Eric Motil">
+<meta property="og:description" content="Senior product designer. Design systems and AI-assisted workflows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ericmotil.com">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F1115'/%3E%3Cpath d='M10 9h13v3.2h-9.4v3.4H22v3.2h-8.4v3.4H23V26H10z' fill='%23F5F6F8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F6F8;
+    --ink: #0F1115;
+    --mute: #5F6571;
+    --line: #DCDFE5;
+    --accent: #2B3BFF;
+    --gutter: clamp(22px, 5.5vw, 88px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0D0F13;
+      --ink: #F2F3F5;
+      --mute: #9AA0AC;
+      --line: #262A32;
+      --accent: #8896FF;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: clamp(1.0625rem, 0.3vw + 1rem, 1.1875rem);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+
+  .skip {
+    position: absolute; left: var(--gutter); top: -4rem; z-index: 5;
+    background: var(--ink); color: var(--bg); padding: .6rem 1rem; border-radius: 4px;
+  }
+  .skip:focus { top: .75rem; }
+
+  .page {
+    max-width: 1500px;
+    margin-inline: auto;
+    padding: clamp(28px, 6vw, 72px) var(--gutter) clamp(32px, 5vw, 56px);
+  }
+
+  /* Hero */
+  .hero { padding-top: clamp(4rem, 14vw, 11rem); }
+  h1 {
+    margin: 0;
+    font-weight: 500;
+    font-size: clamp(3.75rem, 20.5vw, 20rem);
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+    margin-left: -0.04em;
+  }
+  .role {
+    margin: clamp(1.25rem, 2.5vw, 2rem) 0 0;
+    font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+    color: var(--mute);
+    letter-spacing: -0.01em;
+  }
+
+  /* Two-column rhythm shared by statement, roles, contact */
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .35rem 2rem;
+  }
+  @media (min-width: 860px) {
+    .row { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  }
+
+  .statement { margin-top: clamp(4rem, 9vw, 8rem); }
+  .statement p {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: clamp(1.5rem, 2.9vw, 2.75rem);
+    line-height: 1.18;
+    letter-spacing: -0.028em;
+    font-weight: 500;
+    max-width: 28em;
+  }
+  @media (min-width: 860px) { .statement p { grid-column: 2; } }
+  .statement p span { color: var(--mute); }
+
+  /* Roles */
+  .roles { margin: clamp(4rem, 9vw, 8rem) 0 0; padding: 0; list-style: none; }
+  .roles li { padding-block: clamp(.9rem, 1.6vw, 1.35rem); }
+  .roles .when {
+    color: var(--mute);
+    font-variant-numeric: tabular-nums;
+    padding-top: .3em;
+    font-size: .95em;
+  }
+  .roles .where {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .1rem 2rem;
+    align-items: baseline;
+  }
+  @media (min-width: 860px) {
+    .roles .where { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  .roles .co {
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+  .roles .what { color: var(--mute); }
+  .roles .note {
+    grid-column: 1 / -1;
+    margin: .5rem 0 0;
+    max-width: 38em;
+  }
+
+  /* Contact */
+  .contact { margin-top: clamp(5rem, 11vw, 10rem); align-items: end; }
+  .mail {
+    grid-column: 1 / -1;
+    justify-self: start;
+    font-size: clamp(1.75rem, 4.6vw, 4.25rem);
+    letter-spacing: -0.04em;
+    font-weight: 500;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+    background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat;
+    padding-bottom: .08em;
+    transition: background-size 280ms ease, color 280ms ease;
+  }
+  @media (min-width: 860px) { .mail { grid-column: 2; } }
+  .mail:hover { background-size: 100% 2px; color: var(--accent); }
+
+  .more { grid-column: 1 / -1; margin-top: 1.25rem; color: var(--mute); }
+  @media (min-width: 860px) { .more { grid-column: 2; } }
+  .more a {
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: .1em;
+    transition: border-color 200ms ease, color 200ms ease;
+  }
+  .more a:hover { color: var(--accent); border-color: var(--accent); }
+
+  footer { margin-top: clamp(4rem, 8vw, 7rem); color: var(--mute); font-size: .9rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mail, .more a { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contact">Skip to contact</a>
+
+<div class="page">
+  <main>
+    <header class="hero">
+      <h1>Eric Motil</h1>
+      <p class="role">Senior product designer, design systems and AI-assisted workflows</p>
+    </header>
+
+    <section class="statement row" aria-label="Summary">
+      <p>I'm a designer with a front-end engineering background, so I build the systems and prototypes my designs ship from. <span>Ten-plus years across SaaS, enterprise, consumer, and emerging tech.</span></p>
+    </section>
+
+    <section aria-label="Experience">
+      <ul class="roles">
+        <li class="row">
+          <span class="when">2024 to now</span>
+          <div class="where">
+            <span class="co">Loop</span>
+            <span class="what">Senior Product Designer</span>
+            <p class="note">Connecting Figma to production code, so design intent carries through to what engineers and AI agents build.</p>
+          </div>
+        </li>
+        <li class="row">
+          <span class="when">2019 to 2023</span>
+          <div class="where">
+            <span class="co">Disney</span>
+            <span class="what">Senior Product Designer</span>
+          </div>
+        </li>
+        <li class="row">
+          <span class="when">2018 to 2019</span>
+          <div class="where">
+            <span class="co">Magic Leap</span>
+            <span class="what">Interactive and Visual Designer</span>
+          </div>
+        </li>
+        <li class="row">
+          <span class="when">2015 to 2018</span>
+          <div class="where">
+            <span class="co">Gish Sherwood &amp; Friends</span>
+            <span class="what">Senior UX Designer, UX Engineer</span>
+          </div>
+        </li>
+        <li class="row">
+          <span class="when">2013 to 2015</span>
+          <div class="where">
+            <span class="co">HCA Healthcare</span>
+            <span class="what">UI Engineer, Front End Developer</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="contact row" id="contact" aria-label="Contact">
+      <a class="mail" href="mailto:ericmotil@gmail.com">ericmotil@gmail.com</a>
+      <p class="more"><a href="Eric-Motil-Resume.pdf">Full resume (PDF)</a></p>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Eric Motil</footer>
+</div>
+</body>
+</html>
